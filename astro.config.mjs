@@ -5,4 +5,9 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://www.andresortega.co',
   compressHTML: true,
+  server: {
+    host: true,
+    port: 4321,
+    allowedHosts: true,
+  },
 });
