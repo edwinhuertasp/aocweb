@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../config/site';
+import { SITE, IS_STAGING, withBase } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SchemaGraph, { type BreadcrumbItem } from '../components/SchemaGraph.astro';
@@ -39,7 +39,11 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
-const ogImageUrl = `${SITE.url}/assets/compartir.png`;
+const ogImageUrl = new URL(withBase('/assets/compartir.png'), Astro.site ?? SITE.url).toString();
+const effectiveNoindex = noindex || IS_STAGING;
+const fontRegularUrl = withBase('/assets/gothic-libro.woff2');
+const fontBoldUrl = withBase('/assets/gothic-negrita.woff2');
+const fontFaceCss = `@font-face{font-family:Marca;font-weight:400;font-display:swap;src:local("Century Gothic"),local("CenturyGothic"),url("${fontRegularUrl}") format("woff2")}@font-face{font-family:Marca;font-weight:700;font-display:swap;src:local("Century Gothic Bold"),local("CenturyGothic-Bold"),url("${fontBoldUrl}") format("woff2")}`;
 ---
 
 <!doctype html>
@@ -51,29 +55,30 @@ const ogImageUrl = `${SITE.url}/assets/compartir.png`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex ? (
+    {effectiveNoindex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
       <meta name="robots" content="max-image-preview:large" />
     )}
 
-    <link rel="icon" type="image/svg+xml" href="/assets/logosimbolo.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/assets/logosimbolo.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 
     <link
       rel="preload"
-      href="/assets/gothic-libro.woff2"
+      href={fontRegularUrl}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/assets/gothic-negrita.woff2"
+      href={fontBoldUrl}
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <style set:html={fontFaceCss} />
 
     <meta property="og:locale" content={SITE.ogLocale} />
     <meta property="og:type" content={ogType} />

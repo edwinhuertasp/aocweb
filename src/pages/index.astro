@@ -4,7 +4,7 @@ import VentureList from '../components/VentureList.astro';
 import IdeasSection from '../components/IdeasSection.astro';
 import BioSection from '../components/BioSection.astro';
 import ContactTriage from '../components/ContactTriage.astro';
-import { SITE, CREDENTIALS } from '../config/site';
+import { SITE, CREDENTIALS, withBase } from '../config/site';
 ---
 
 <BaseLayout
@@ -17,7 +17,7 @@ import { SITE, CREDENTIALS } from '../config/site';
   <div slot="hero" class="portada">
     <div class="portada-visual">
       <img
-        src="/assets/logosimbolo.svg"
+        src={withBase('/assets/logosimbolo.svg')}
         width="355"
         height="357"
         alt="Bombillo encendido con un corazón rojo adentro, símbolo de AndresOrtega.co"

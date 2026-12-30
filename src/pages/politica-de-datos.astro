@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, CONTACT } from '../config/site';
+import { SITE, CONTACT, withBase } from '../config/site';
 
 const canonicalPath = '/politica-de-datos/';
 ---
@@ -18,7 +18,7 @@ const canonicalPath = '/politica-de-datos/';
   <article class="band">
     <nav aria-label="Ruta de navegación">
       <ol class="migas">
-        <li><a href="/">Inicio</a></li>
+        <li><a href={withBase('/')}>Inicio</a></li>
         <li aria-current="page">Política de datos</li>
       </ol>
     </nav>
@@ -119,10 +119,10 @@ const canonicalPath = '/politica-de-datos/';
       </div>
 
       <div class="nav-links">
-        <a class="boton boton-secundario boton-pequeno" href="/">
+        <a class="boton boton-secundario boton-pequeno" href={withBase('/')}>
           ← Volver al inicio
         </a>
-        <a class="boton boton-pequeno" href="/#contacto">
+        <a class="boton boton-pequeno" href={withBase('/#contacto')}>
           Ir a Contacto
         </a>
       </div>

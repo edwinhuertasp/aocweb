@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE, TOPIC_CLUSTERS } from '../../config/site';
+import { SITE, TOPIC_CLUSTERS, withBase } from '../../config/site';
 import { getVentureBySlug } from '../../data/emprendimientos';
 
 const canonicalPath = '/ideas/';
@@ -31,7 +31,7 @@ const formatDate = (date: Date) =>
   <section class="band">
     <nav aria-label="Ruta de navegación">
       <ol class="migas">
-        <li><a href="/">Inicio</a></li>
+        <li><a href={withBase('/')}>Inicio</a></li>
         <li aria-current="page">Ideas</li>
       </ol>
     </nav>
@@ -77,11 +77,11 @@ const formatDate = (date: Date) =>
               <span>· {post.data.readingMinutes} min lectura</span>
             </div>
             <h2>
-              <a href={`/ideas/${post.id}/`}>{post.data.title}</a>
+              <a href={withBase(`/ideas/${post.id}/`)}>{post.data.title}</a>
             </h2>
             <p class="texto">{post.data.description}</p>
             <div class="acciones" style="margin-top: 16px;">
-              <a class="boton boton-pequeno" href={`/ideas/${post.id}/`}>
+              <a class="boton boton-pequeno" href={withBase(`/ideas/${post.id}/`)}>
                 Leer artículo →
               </a>
             </div>

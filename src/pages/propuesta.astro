@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import { SITE, withBase } from '../config/site';
 
 const canonicalPath = '/propuesta/';
 
@@ -67,7 +67,7 @@ const roadmap = [
   <section class="band propuesta-banner">
     <nav aria-label="Ruta de navegación">
       <ol class="migas">
-        <li><a href="/">Inicio del prototipo</a></li>
+        <li><a href={withBase('/')}>Inicio del prototipo</a></li>
         <li aria-current="page">Vista ejecutiva (noindex)</li>
       </ol>
     </nav>
@@ -103,9 +103,9 @@ const roadmap = [
     </div>
 
     <div class="acciones">
-      <a class="boton" href="/">Explorar portada renovada →</a>
-      <a class="boton boton-secundario" href="/sitemap.xml">Ver sitemap.xml</a>
-      <a class="boton boton-secundario" href="/llms.txt">Ver llms.txt</a>
+      <a class="boton" href={withBase('/')}>Explorar portada renovada →</a>
+      <a class="boton boton-secundario" href={withBase('/sitemap.xml')}>Ver sitemap.xml</a>
+      <a class="boton boton-secundario" href={withBase('/llms.txt')}>Ver llms.txt</a>
     </div>
   </section>
 
@@ -132,7 +132,7 @@ const roadmap = [
                 <td>{row.antes}</td>
                 <td>{row.despues}</td>
                 <td>
-                  <a href={row.enlace} style="font-weight: 700; white-space: nowrap;">
+                  <a href={withBase(row.enlace)} style="font-weight: 700; white-space: nowrap;">
                     {row.enlaceLabel}
                   </a>
                 </td>

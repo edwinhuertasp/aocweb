@@ -2,21 +2,8 @@
  * AndresOrtega.co — Sistema de diseño editorial minimalista
  * Mantiene los tokens y clases semánticas de wp-theme-andresortega
  * para portabilidad 1:1 hacia WordPress, con mejoras WCAG 2.2 AA/AAA.
+ * Nota: las reglas @font-face se inyectan en BaseLayout.astro para respetar BASE_URL.
  */
-
-@font-face {
-  font-family: Marca;
-  font-weight: 400;
-  font-display: swap;
-  src: local("Century Gothic"), local("CenturyGothic"), url("/assets/gothic-libro.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: Marca;
-  font-weight: 700;
-  font-display: swap;
-  src: local("Century Gothic Bold"), local("CenturyGothic-Bold"), url("/assets/gothic-negrita.woff2") format("woff2");
-}
 
 :root {
   --sol: #ffe100;

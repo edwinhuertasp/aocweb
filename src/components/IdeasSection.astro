@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { TOPIC_CLUSTERS } from '../config/site';
+import { TOPIC_CLUSTERS, withBase } from '../config/site';
 
 const posts = (await getCollection('ideas')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -38,7 +38,7 @@ const formatDate = (date: Date) =>
             <span>{post.data.readingMinutes} min lectura</span>
           </div>
           <h3>
-            <a href={`/ideas/${post.id}/`} data-track="click_idea" data-label={post.id}>
+            <a href={withBase(`/ideas/${post.id}/`)} data-track="click_idea" data-label={post.id}>
               {post.data.title}
             </a>
           </h3>
@@ -64,7 +64,7 @@ const formatDate = (date: Date) =>
   </ul>
 
   <div class="todas">
-    <a class="enlace-noche" href="/ideas/" data-track="click_todas_ideas">
+    <a class="enlace-noche" href={withBase('/ideas/')} data-track="click_todas_ideas">
       Ver archivo editorial y ejes temáticos →
     </a>
   </div>

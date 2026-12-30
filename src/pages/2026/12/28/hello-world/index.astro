@@ -1,5 +1,7 @@
 ---
-const target = '/ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/';
+import { withBase } from '../../../../../config/site';
+const relTarget = '/ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/';
+const target = withBase(relTarget);
 ---
 
 <!doctype html>
@@ -7,7 +9,7 @@ const target = '/ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/';
   <head>
     <meta charset="utf-8" />
     <title>Redirigiendo a la nueva URL…</title>
-    <link rel="canonical" href={`https://www.andresortega.co${target}`} />
+    <link rel="canonical" href={`https://www.andresortega.co${relTarget}`} />
     <meta http-equiv="refresh" content={`0;url=${target}`} />
     <meta name="robots" content="noindex, follow" />
   </head>

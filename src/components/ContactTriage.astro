@@ -1,5 +1,5 @@
 ---
-import { CONTACT, SITE, SUPPORT_CHANNELS } from '../config/site';
+import { CONTACT, SITE, SUPPORT_CHANNELS, withBase } from '../config/site';
 import { EMPRENDIMIENTOS } from '../data/emprendimientos';
 ---
 
@@ -66,7 +66,7 @@ import { EMPRENDIMIENTOS } from '../data/emprendimientos';
         <input type="checkbox" id="check-ley1581" />
         <span>
           Autorizo el tratamiento de los datos que comparta al iniciar esta conversación conforme a
-          la <a href="/politica-de-datos/">Política de Tratamiento de Datos (Ley 1581 de 2012)</a>.
+          la <a href={withBase('/politica-de-datos/')}>Política de Tratamiento de Datos (Ley 1581 de 2012)</a>.
         </span>
       </label>
 

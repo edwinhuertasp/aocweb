@@ -1,23 +1,23 @@
 ---
-import { SITE } from '../config/site';
+import { SITE, withBase } from '../config/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="band">
   <div class="footer-grid">
-    <a class="footer-marca" href="/" data-track="footer_home">
-      <img src="/assets/logosimbolo.svg" width="68" height="68" alt="" />
+    <a class="footer-marca" href={withBase('/')} data-track="footer_home">
+      <img src={withBase('/assets/logosimbolo.svg')} width="68" height="68" alt="" />
       <p class="marca">
         {SITE.brandName} <span>{SITE.tagline}</span>
       </p>
     </a>
     <div class="footer-meta">
       <div class="footer-links">
-        <a href="/emprendimientos/">Emprendimientos</a>
-        <a href="/ideas/">Ideas</a>
-        <a href="/politica-de-datos/">Política de datos (Ley 1581)</a>
-        <a href="/llms.txt">llms.txt</a>
-        <a href="/propuesta/">Propuesta técnica</a>
+        <a href={withBase('/emprendimientos/')}>Emprendimientos</a>
+        <a href={withBase('/ideas/')}>Ideas</a>
+        <a href={withBase('/politica-de-datos/')}>Política de datos (Ley 1581)</a>
+        <a href={withBase('/llms.txt')}>llms.txt</a>
+        <a href={withBase('/propuesta/')}>Propuesta técnica</a>
       </div>
       <p class="footer-copy">
         © {year} {SITE.founderName} · {SITE.country} · Sitio estático ultraligero

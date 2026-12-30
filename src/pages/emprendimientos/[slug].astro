@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { EMPRENDIMIENTOS, type Emprendimiento } from '../../data/emprendimientos';
-import { SITE } from '../../config/site';
+import { SITE, withBase } from '../../config/site';
 
 export function getStaticPaths() {
   return EMPRENDIMIENTOS.map((venture) => ({
@@ -45,8 +45,8 @@ const badgeClass =
   <article class="band">
     <nav aria-label="Ruta de navegación">
       <ol class="migas">
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/emprendimientos/">Emprendimientos</a></li>
+        <li><a href={withBase('/')}>Inicio</a></li>
+        <li><a href={withBase('/emprendimientos/')}>Emprendimientos</a></li>
         <li aria-current="page">{venture.name}</li>
       </ol>
     </nav>
@@ -57,7 +57,7 @@ const badgeClass =
         style={`background-color:${venture.placaBg};`}
       >
         <img
-          src={venture.logoPath}
+          src={withBase(venture.logoPath)}
           alt={venture.logoAlt}
           width={venture.logoWidth}
           height={venture.logoHeight}
@@ -98,7 +98,7 @@ const badgeClass =
           ) : null}
           <a
             class={venture.externalUrl ? 'boton boton-secundario' : 'boton'}
-            href={`/?proyecto=${venture.slug}#contacto`}
+            href={withBase(`/?proyecto=${venture.slug}#contacto`)}
             data-track="click_ficha_contacto"
             data-label={venture.slug}
           >
@@ -141,7 +141,7 @@ const badgeClass =
         <div class="acciones" style="margin-top: 16px;">
           <a
             class="boton boton-pequeno"
-            href={`/?proyecto=${venture.slug}#contacto`}
+            href={withBase(`/?proyecto=${venture.slug}#contacto`)}
             data-track="click_ficha_alianza"
             data-label={venture.slug}
           >
@@ -159,7 +159,7 @@ const badgeClass =
             <div>
               <span class="relacionado-kicker">{relatedIdea.data.clusterLabel}</span>
               <h3>
-                <a href={`/ideas/${relatedIdea.id}/`}>{relatedIdea.data.title}</a>
+                <a href={withBase(`/ideas/${relatedIdea.id}/`)}>{relatedIdea.data.title}</a>
               </h3>
               <p>{relatedIdea.data.description}</p>
             </div>
@@ -183,7 +183,7 @@ const badgeClass =
     }
 
     <div class="nav-links">
-      <a class="boton boton-secundario boton-pequeno" href="/#emprendimientos">
+      <a class="boton boton-secundario boton-pequeno" href={withBase('/#emprendimientos')}>
         ← Volver a todos los emprendimientos
       </a>
     </div>

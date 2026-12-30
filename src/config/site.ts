@@ -1,3 +1,13 @@
+export const IS_STAGING = import.meta.env.PUBLIC_STAGING === 'true';
+
+export function withBase(path: string): string {
+  if (!path.startsWith('/')) return path;
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const cleanBase = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+  if (!cleanBase) return path;
+  return `${cleanBase}${path}`;
+}
+
 export const SITE = {
   url: 'https://www.andresortega.co',
   brandName: 'AndresOrtega.co',

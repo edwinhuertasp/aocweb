@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getVentureBySlug } from '../../data/emprendimientos';
-import { SITE } from '../../config/site';
+import { SITE, withBase } from '../../config/site';
 
 export async function getStaticPaths() {
   const ideas = await getCollection('ideas');
@@ -48,8 +48,8 @@ const formatDate = (date: Date) =>
   <article class="band">
     <nav aria-label="Ruta de navegación">
       <ol class="migas">
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/ideas/">Ideas</a></li>
+        <li><a href={withBase('/')}>Inicio</a></li>
+        <li><a href={withBase('/ideas/')}>Ideas</a></li>
         <li aria-current="page">{post.data.title}</li>
       </ol>
     </nav>
@@ -80,11 +80,11 @@ const formatDate = (date: Date) =>
           <section class="relacionado-card" aria-label="Emprendimiento relacionado">
             <a
               class={`placa ${relatedVenture.placaLight ? 'placa-clara' : ''}`}
-              href={`/emprendimientos/${relatedVenture.slug}/`}
+              href={withBase(`/emprendimientos/${relatedVenture.slug}/`)}
               style={`background-color:${relatedVenture.placaBg};`}
             >
               <img
-                src={relatedVenture.logoPath}
+                src={withBase(relatedVenture.logoPath)}
                 alt={relatedVenture.logoAlt}
                 width={relatedVenture.logoWidth}
                 height={relatedVenture.logoHeight}
@@ -95,7 +95,7 @@ const formatDate = (date: Date) =>
               <h3>{relatedVenture.name}</h3>
               <p>{relatedVenture.description}</p>
               <div class="enlaces" style="margin-top: 8px;">
-                <a class="enlace-principal" href={`/emprendimientos/${relatedVenture.slug}/`}>
+                <a class="enlace-principal" href={withBase(`/emprendimientos/${relatedVenture.slug}/`)}>
                   Ver ficha completa →
                 </a>
                 {relatedVenture.externalUrl && (
@@ -125,7 +125,7 @@ const formatDate = (date: Date) =>
           <p>
             {SITE.founderRole} en {SITE.country}. Construye plataformas de movilidad, comercio
             directo y economía circular desde {SITE.sinceYear}.{' '}
-            <a href={`/?proyecto=${post.data.relatedVentureSlug}#contacto`}>
+            <a href={withBase(`/?proyecto=${post.data.relatedVentureSlug}#contacto`)}>
               ¿Qué opinas de esta idea? Conversemos →
             </a>
           </p>
@@ -133,10 +133,10 @@ const formatDate = (date: Date) =>
       </aside>
 
       <div class="nav-links">
-        <a class="boton boton-secundario boton-pequeno" href="/ideas/">
+        <a class="boton boton-secundario boton-pequeno" href={withBase('/ideas/')}>
           ← Ver todas las ideas
         </a>
-        <a class="boton boton-secundario boton-pequeno" href="/">
+        <a class="boton boton-secundario boton-pequeno" href={withBase('/')}>
           Ir al inicio
         </a>
       </div>

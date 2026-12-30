@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:staging": "ASTRO_STAGING=true PUBLIC_STAGING=true ASTRO_BASE=/aocweb ASTRO_SITE=https://edwinhuertasp.github.io astro build",
     "preview": "astro preview",
     "astro": "astro"
   },

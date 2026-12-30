@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../config/site';
 import {
   EMPRENDIMIENTOS,
   ACTIVE_VENTURES,
@@ -79,18 +80,19 @@ const { showHeading = true, showFilters = true } = Astro.props;
             : v.status === 'incubacion'
               ? 'incubacion'
               : '';
+        const fichaHref = withBase(`/emprendimientos/${v.slug}/`);
         return (
           <li class={statusClass} data-status={v.status}>
             <a
               class={`placa ${v.placaLight ? 'placa-clara' : ''}`}
-              href={`/emprendimientos/${v.slug}/`}
+              href={fichaHref}
               style={`background-color:${v.placaBg};`}
               aria-label={`Ver ficha de ${v.name}`}
               data-track="click_emprendimiento_placa"
               data-label={v.slug}
             >
               <img
-                src={v.logoPath}
+                src={withBase(v.logoPath)}
                 alt={v.logoAlt}
                 width={v.logoWidth}
                 height={v.logoHeight}
@@ -101,7 +103,7 @@ const { showHeading = true, showFilters = true } = Astro.props;
             <div>
               <h3>
                 <a
-                  href={`/emprendimientos/${v.slug}/`}
+                  href={fichaHref}
                   data-track="click_emprendimiento_ficha"
                   data-label={v.slug}
                 >
@@ -115,7 +117,7 @@ const { showHeading = true, showFilters = true } = Astro.props;
               <div class="enlaces">
                 <a
                   class="enlace-principal"
-                  href={`/emprendimientos/${v.slug}/`}
+                  href={fichaHref}
                   data-track="click_emprendimiento_ficha"
                   data-label={v.slug}
                 >
@@ -135,7 +137,7 @@ const { showHeading = true, showFilters = true } = Astro.props;
                 ) : (
                   <a
                     class="enlace-externo"
-                    href={`/?proyecto=${v.slug}#contacto`}
+                    href={withBase(`/?proyecto=${v.slug}#contacto`)}
                     data-track="click_emprendimiento_interes"
                     data-label={v.slug}
                   >

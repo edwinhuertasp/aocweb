@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV_LINKS } from '../config/site';
+import { SITE, NAV_LINKS, withBase } from '../config/site';
 
 export interface Props {
   isHome?: boolean;
@@ -13,12 +13,12 @@ const { isHome = false, currentPath = '/' } = Astro.props;
   isHome ? (
     <header class="band">
       <div class="barra-nav">
-        <a class="nav-propuesta" href="/propuesta/" data-track="nav_propuesta">
+        <a class="nav-propuesta" href={withBase('/propuesta/')} data-track="nav_propuesta">
           Vista ejecutiva: Antes vs. Después
         </a>
         <nav aria-label="Principal">
           {NAV_LINKS.map((link) => (
-            <a href={link.href} data-track="nav_principal">
+            <a href={withBase(link.href)} data-track="nav_principal">
               {link.label}
             </a>
           ))}
@@ -28,9 +28,9 @@ const { isHome = false, currentPath = '/' } = Astro.props;
     </header>
   ) : (
     <header class="band interna">
-      <a class="inicio" href="/" data-track="nav_home">
+      <a class="inicio" href={withBase('/')} data-track="nav_home">
         <img
-          src="/assets/logosimbolo.svg"
+          src={withBase('/assets/logosimbolo.svg')}
           width="58"
           height="58"
           alt=""
@@ -47,7 +47,7 @@ const { isHome = false, currentPath = '/' } = Astro.props;
             (link.href === '/#ideas' && currentPath.startsWith('/ideas'));
           return (
             <a
-              href={link.href}
+              href={withBase(link.href)}
               aria-current={isActive ? 'page' : undefined}
               data-track="nav_principal"
             >
