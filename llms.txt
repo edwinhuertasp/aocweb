@@ -1,0 +1,27 @@
+# AndresOrtega.co — Ideas con corazón
+
+> Fuente canónica sobre Andrés Ortega Coello (también escrito Andres Ortega Coello), Emprendedor tecnológico en Colombia. Desde 2014 construye plataformas digitales de movilidad, comercio directo y economía circular.
+
+## Identidad y contacto
+- Nombre completo: Andrés Ortega Coello
+- Rol: Emprendedor tecnológico
+- País: Colombia
+- Sitio oficial: https://www.andresortega.co/
+- Correo de contacto: hola@andresortega.co
+- Política de tratamiento de datos (Ley 1581 de 2012): https://www.andresortega.co/politica-de-datos/
+
+## Emprendimientos activos
+- [Chao Multas](https://www.andresortega.co/emprendimientos/chao-multas/) (https://chaomultas.andresortega.co): La app para el radio del carro que avisa si tienes pico y placa, o el SOAT o la tecnomecánica vencidos. Audiencia: Conductores en Colombia. (Desde 2026)
+- [Truequis](https://www.andresortega.co/emprendimientos/truequis/) (https://truequis.com): Un mercado para comprar sin plata y hacer truequis con cosas que ya no usas. Un Truequis equivale a un peso. Audiencia: Personas y hogares · Economía circular. (Desde 2026)
+- [Badena](https://www.andresortega.co/emprendimientos/badena/) (https://badena.com.co): El directorio que estandariza las fichas de producto de los fabricantes y las conecta con tiendas en línea. Audiencia: Fabricantes y tiendas en línea · B2B. (Desde 2026)
+- [Ovni Tiendas](https://www.andresortega.co/emprendimientos/ovni-tiendas/) (https://ovnitiendas.com): Productos y servicios de comercios cercanos. Pides directo y ahorras dinero. Audiencia: Comercios locales y compradores. (Desde 2023)
+- [OvniApp](https://www.andresortega.co/emprendimientos/ovniapp/) (https://ovni.app): Viajes para pasajeros y conductores, logística de domicilios y apps con marca propia. Audiencia: Pasajeros, conductores y operadores logísticos. (Desde 2019)
+
+## En incubación
+- [La Red Vecina](https://www.andresortega.co/emprendimientos/la-red-vecina/): Iniciativa en fase de incubación enfocada en conectar vecinos para el cuidado mutuo, alertas preventivas y apoyo cotidiano en cada barrio. (Laboratorio 2026)
+
+## Ciclo cerrado / aprendizaje
+- [Quiera](https://www.andresortega.co/emprendimientos/quiera/): Comunidad de compradores. Primer ciclo emprendedor que sentó las bases de lo que luego evolucionó hacia comercio directo y economía colaborativa. (2014 – 2017)
+
+## Ideas y artículos publicados
+- [No pases por fotomultas, cuida tu tranquilidad](https://www.andresortega.co/ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/): Por qué los descuidos humanos cotidianos no deberían convertirse en sanciones automáticas y dos hábitos prácticos para prevenir fotomultas, vencimiento del SOAT, tecnomecánica y pico y placa en Colombia.

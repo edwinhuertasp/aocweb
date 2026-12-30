@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 76" role="img" aria-label="Quiera">
+  <circle cx="40" cy="36" r="28" fill="#1da1d2"/>
+  <path d="M58 55l12 13-18-5z" fill="#1da1d2"/>
+  <path d="M23 26h7l5 18h18l4-13H32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="37" cy="51" r="3" fill="#fff"/>
+  <circle cx="51" cy="51" r="3" fill="#fff"/>
+  <text x="78" y="54" fill="#1da1d2" font-family="Georgia,'Times New Roman',serif" font-size="52" font-weight="700" letter-spacing="0.5">uiera</text>
+</svg>

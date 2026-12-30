@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Truequis">
+  <rect width="120" height="120" rx="26" fill="#0d6efd"/>
+  <path d="M29 58A31 31 0 0 1 83 37" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M77 27l10 12-15 3z" fill="#fff"/>
+  <path d="M91 62A31 31 0 0 1 37 83" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M43 93L33 81l15-3z" fill="#fff"/>
+  <path d="M55 37v34c0 6 4 10 10 10h6" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 50h24" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="60" cy="91" r="6" fill="#ff7a00"/>
+</svg>
