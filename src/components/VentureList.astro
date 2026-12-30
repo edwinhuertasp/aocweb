@@ -1,0 +1,194 @@
+---
+import {
+  EMPRENDIMIENTOS,
+  ACTIVE_VENTURES,
+  INCUBATION_VENTURES,
+  HISTORICAL_VENTURES,
+} from '../data/emprendimientos';
+
+export interface Props {
+  showHeading?: boolean;
+  showFilters?: boolean;
+}
+
+const { showHeading = true, showFilters = true } = Astro.props;
+---
+
+<section id="emprendimientos" class="band" aria-labelledby="titulo-emprendimientos">
+  {showHeading && <h2 id="titulo-emprendimientos">Mis emprendimientos</h2>}
+  <p class="seccion-intro">
+    Desde 2014 construyo plataformas en Colombia con un mismo hilo conductor:
+    <strong>quitar fricción e intermediarios innecesarios</strong> en movilidad, comercio local,
+    catálogos B2B y economía circular.
+  </p>
+
+  {
+    showFilters && (
+      <div class="filtros-barra">
+        <div class="filtros" role="group" aria-label="Filtrar emprendimientos por estado">
+          <button
+            type="button"
+            class="filtro-btn"
+            id="filtro-todos"
+            data-filter="todos"
+            aria-pressed="true"
+          >
+            Todos ({EMPRENDIMIENTOS.length})
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            id="filtro-activo"
+            data-filter="activo"
+            aria-pressed="false"
+          >
+            Activos ({ACTIVE_VENTURES.length})
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            id="filtro-incubacion"
+            data-filter="incubacion"
+            aria-pressed="false"
+          >
+            En incubación ({INCUBATION_VENTURES.length})
+          </button>
+          <button
+            type="button"
+            class="filtro-btn"
+            id="filtro-historico"
+            data-filter="historico"
+            aria-pressed="false"
+          >
+            Ciclo cerrado ({HISTORICAL_VENTURES.length})
+          </button>
+        </div>
+        <p class="filtros-contador" id="filtros-contador" aria-live="polite">
+          Mostrando {EMPRENDIMIENTOS.length} proyectos
+        </p>
+      </div>
+    )
+  }
+
+  <ul class="lista" id="lista-emprendimientos">
+    {
+      EMPRENDIMIENTOS.map((v) => {
+        const statusClass =
+          v.status === 'historico'
+            ? 'inactivo historico'
+            : v.status === 'incubacion'
+              ? 'incubacion'
+              : '';
+        return (
+          <li class={statusClass} data-status={v.status}>
+            <a
+              class={`placa ${v.placaLight ? 'placa-clara' : ''}`}
+              href={`/emprendimientos/${v.slug}/`}
+              style={`background-color:${v.placaBg};`}
+              aria-label={`Ver ficha de ${v.name}`}
+              data-track="click_emprendimiento_placa"
+              data-label={v.slug}
+            >
+              <img
+                src={v.logoPath}
+                alt={v.logoAlt}
+                width={v.logoWidth}
+                height={v.logoHeight}
+                loading="lazy"
+              />
+            </a>
+
+            <div>
+              <h3>
+                <a
+                  href={`/emprendimientos/${v.slug}/`}
+                  data-track="click_emprendimiento_ficha"
+                  data-label={v.slug}
+                >
+                  {v.name}
+                </a>
+              </h3>
+              <span class="audiencia-tag">
+                {v.audience} · {v.thesisPillar}
+              </span>
+              <p class="lista-desc">{v.description}</p>
+              <div class="enlaces">
+                <a
+                  class="enlace-principal"
+                  href={`/emprendimientos/${v.slug}/`}
+                  data-track="click_emprendimiento_ficha"
+                  data-label={v.slug}
+                >
+                  Ver historia y modelo →
+                </a>
+                {v.externalUrl ? (
+                  <a
+                    class="enlace-externo"
+                    href={`${v.externalUrl}?utm_source=andresortega.co&utm_medium=portafolio&utm_campaign=${v.slug}`}
+                    target="_blank"
+                    rel="noopener"
+                    data-track="click_emprendimiento"
+                    data-label={v.slug}
+                  >
+                    {v.externalDomainLabel} ↗
+                  </a>
+                ) : (
+                  <a
+                    class="enlace-externo"
+                    href={`/?proyecto=${v.slug}#contacto`}
+                    data-track="click_emprendimiento_interes"
+                    data-label={v.slug}
+                  >
+                    Enterarme cuando lance →
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="estado">
+              <b>{v.statusLabel}</b>
+              <span>{v.sinceLabel}</span>
+              {v.untilLabel && <span>{v.untilLabel}</span>}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+{
+  showFilters && (
+    <script is:inline>
+      (() => {
+        const buttons = document.querySelectorAll('[data-filter]');
+        const items = document.querySelectorAll('#lista-emprendimientos > li[data-status]');
+        const counter = document.getElementById('filtros-contador');
+        if (!buttons.length || !items.length) return;
+
+        const labels = {
+          todos: 'proyectos',
+          activo: 'emprendimientos activos',
+          incubacion: 'proyecto en incubación',
+          historico: 'ciclo cerrado con aprendizaje',
+        };
+
+        buttons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter') || 'todos';
+            buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+            let visible = 0;
+            items.forEach((item) => {
+              const match = filter === 'todos' || item.getAttribute('data-status') === filter;
+              item.hidden = !match;
+              if (match) visible += 1;
+            });
+            if (counter) {
+              counter.textContent = `Mostrando ${visible} ${labels[filter] || 'proyectos'}`;
+            }
+          });
+        });
+      })();
+    </script>
+  )
+}

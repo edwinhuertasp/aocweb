@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 116" role="img" aria-label="OvniApp">
+  <circle cx="58" cy="58" r="46" fill="none" stroke="#fff" stroke-width="9"/>
+  <rect x="40" y="34" width="36" height="44" rx="15" transform="rotate(-10 58 56)" fill="none" stroke="#fff" stroke-width="9"/>
+  <circle cx="58" cy="87" r="4.5" fill="#fff"/>
+  <text x="128" y="62" fill="#fff" font-family="'Century Gothic','URW Gothic','Avant Garde',system-ui,sans-serif" font-size="52" font-weight="700" letter-spacing="-1">Ovni App</text>
+  <text x="131" y="92" fill="#fff" font-family="'Century Gothic','URW Gothic','Avant Garde',system-ui,sans-serif" font-size="25" font-weight="400" letter-spacing="0.4">mueve tu mundo!</text>
+</svg>

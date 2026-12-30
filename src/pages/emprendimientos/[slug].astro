@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMPRENDIMIENTOS, type Emprendimiento } from '../../data/emprendimientos';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() {
+  return EMPRENDIMIENTOS.map((venture) => ({
+    params: { slug: venture.slug },
+    props: { venture },
+  }));
+}
+
+interface Props {
+  venture: Emprendimiento;
+}
+
+const { venture } = Astro.props;
+const canonicalPath = `/emprendimientos/${venture.slug}/`;
+
+const relatedIdea = venture.relatedIdeaId
+  ? (await getCollection('ideas')).find((entry) => entry.id === venture.relatedIdeaId)
+  : undefined;
+
+const badgeClass =
+  venture.status === 'incubacion'
+    ? 'pill-estado pill-estado-incubacion'
+    : venture.status === 'historico'
+      ? 'pill-estado pill-estado-historico'
+      : 'pill-estado';
+---
+
+<BaseLayout
+  title={`${venture.name} — Emprendimiento de ${SITE.founderName} | ${SITE.brandName}`}
+  description={`${venture.description} ${venture.highlightMetric}.`}
+  canonicalPath={canonicalPath}
+  pageType="venture"
+  venture={venture}
+  breadcrumbs={[
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Emprendimientos', url: `${SITE.url}/emprendimientos/` },
+    { name: venture.name, url: `${SITE.url}${canonicalPath}` },
+  ]}
+>
+  <article class="band">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/emprendimientos/">Emprendimientos</a></li>
+        <li aria-current="page">{venture.name}</li>
+      </ol>
+    </nav>
+
+    <div class="ficha-cabecera">
+      <div
+        class={`placa ${venture.placaLight ? 'placa-clara' : ''}`}
+        style={`background-color:${venture.placaBg};`}
+      >
+        <img
+          src={venture.logoPath}
+          alt={venture.logoAlt}
+          width={venture.logoWidth}
+          height={venture.logoHeight}
+        />
+      </div>
+      <div>
+        <div class="ficha-meta">
+          <span class={badgeClass}>{venture.statusLabel}</span>
+          <span>{venture.sinceLabel}</span>
+          {venture.untilLabel && <span>· {venture.untilLabel}</span>}
+        </div>
+        <h1>{venture.name}</h1>
+        <p class="ficha-tagline">{venture.tagline}</p>
+        <div class="acciones" style="margin-top: 20px;">
+          {venture.externalUrl ? (
+            <a
+              class="boton"
+              href={`${venture.externalUrl}?utm_source=andresortega.co&utm_medium=ficha&utm_campaign=${venture.slug}`}
+              target="_blank"
+              rel="noopener"
+              data-track="click_ficha_externo"
+              data-label={venture.slug}
+            >
+              Ir a {venture.externalDomainLabel} ↗
+            </a>
+          ) : null}
+          {venture.playStoreUrl ? (
+            <a
+              class="boton boton-secundario"
+              href={venture.playStoreUrl}
+              target="_blank"
+              rel="noopener"
+              data-track="click_ficha_playstore"
+              data-label={venture.slug}
+            >
+              Ver en Google Play ↗
+            </a>
+          ) : null}
+          <a
+            class={venture.externalUrl ? 'boton boton-secundario' : 'boton'}
+            href={`/?proyecto=${venture.slug}#contacto`}
+            data-track="click_ficha_contacto"
+            data-label={venture.slug}
+          >
+            {venture.status === 'incubacion' ? 'Quiero enterarme cuando lance' : 'Proponer alianza'}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ficha-datos" role="region" aria-label="Ficha técnica resumida">
+      <div class="ficha-dato">
+        <strong>Audiencia principal</strong>
+        <span>{venture.audience}</span>
+      </div>
+      <div class="ficha-dato">
+        <strong>Hito / propuesta</strong>
+        <span>{venture.highlightMetric}</span>
+      </div>
+      <div class="ficha-dato">
+        <strong>Plataforma / eje</strong>
+        <span>{venture.operatingSystem} · {venture.thesisPillar}</span>
+      </div>
+    </div>
+
+    <div class="ficha-bloques">
+      <section class="ficha-bloque">
+        <h2>El problema humano</h2>
+        <p>{venture.problem}</p>
+      </section>
+      <section class="ficha-bloque">
+        <h2>Cómo lo resuelve {venture.name}</h2>
+        <p>{venture.solution}</p>
+      </section>
+    </div>
+
+    <section class="relacionado-card" style="grid-template-columns: minmax(0, 1fr);" aria-label="Colaboración">
+      <div>
+        <span class="relacionado-kicker">Construyamos juntos</span>
+        <h3>{venture.collaborationPrompt}</h3>
+        <div class="acciones" style="margin-top: 16px;">
+          <a
+            class="boton boton-pequeno"
+            href={`/?proyecto=${venture.slug}#contacto`}
+            data-track="click_ficha_alianza"
+            data-label={venture.slug}
+          >
+            Conversar sobre {venture.name} →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {
+      relatedIdea && (
+        <section class="faq-section" aria-label="Idea relacionada">
+          <h2>Idea relacionada del fundador</h2>
+          <div class="relacionado-card" style="margin-top: 12px; grid-template-columns: minmax(0, 1fr);">
+            <div>
+              <span class="relacionado-kicker">{relatedIdea.data.clusterLabel}</span>
+              <h3>
+                <a href={`/ideas/${relatedIdea.id}/`}>{relatedIdea.data.title}</a>
+              </h3>
+              <p>{relatedIdea.data.description}</p>
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    {
+      venture.faqs.length > 0 && (
+        <section class="faq-section" aria-labelledby="titulo-faqs">
+          <h2 id="titulo-faqs">Preguntas frecuentes</h2>
+          {venture.faqs.map((faq) => (
+            <details class="faq-item">
+              <summary>{faq.question}</summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))}
+        </section>
+      )
+    }
+
+    <div class="nav-links">
+      <a class="boton boton-secundario boton-pequeno" href="/#emprendimientos">
+        ← Volver a todos los emprendimientos
+      </a>
+    </div>
+  </article>
+</BaseLayout>

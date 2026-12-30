@@ -1,0 +1,41 @@
+---
+import { SITE } from '../config/site';
+---
+
+<div id="quien-soy">
+  <h2>Quién soy</h2>
+  <div class="bio-retrato">
+    <div class="bio-monograma" aria-hidden="true">AO</div>
+    <div>
+      <p class="bio-nombre">{SITE.founderName}</p>
+      <p class="bio-rol">{SITE.founderRole} · {SITE.country}</p>
+    </div>
+  </div>
+  <div class="historia">
+    <p>
+      Desde {SITE.sinceYear} diseño y construyo plataformas tecnológicas en {SITE.country} con una
+      premisa simple: <strong>la tecnología debe cuidar a las personas, no castigarlas ni exprimir
+      su trabajo</strong>.
+    </p>
+    <p>
+      Empecé explorando comunidades de compradores con <em>Quiera</em> (2014–2017). Ese aprendizaje
+      se transformó en movilidad compartida con <strong>OvniApp</strong> (2019), comercio directo sin
+      comisiones abusivas en <strong>Ovni Tiendas</strong> (2023) y una nueva ola de herramientas en
+      2026: <strong>Chao Multas</strong>, <strong>Truequis</strong> y <strong>Badena</strong>.
+    </p>
+  </div>
+  <div class="bio-linea" aria-label="Trayectoria resumida">
+    <div class="bio-hito">
+      <strong>2014</strong>
+      <span>Primer marketplace</span>
+    </div>
+    <div class="bio-hito">
+      <strong>5</strong>
+      <span>Plataformas activas</span>
+    </div>
+    <div class="bio-hito">
+      <strong>3 ejes</strong>
+      <span>Movilidad, comercio y circularidad</span>
+    </div>
+  </div>
+</div>

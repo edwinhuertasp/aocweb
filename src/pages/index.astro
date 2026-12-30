@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VentureList from '../components/VentureList.astro';
+import IdeasSection from '../components/IdeasSection.astro';
+import BioSection from '../components/BioSection.astro';
+import ContactTriage from '../components/ContactTriage.astro';
+import { SITE, CREDENTIALS } from '../config/site';
+---
+
+<BaseLayout
+  title={`${SITE.brandName} — ${SITE.tagline} | ${SITE.founderName}`}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  isHome={true}
+  pageType="home"
+>
+  <div slot="hero" class="portada">
+    <div class="portada-visual">
+      <img
+        src="/assets/logosimbolo.svg"
+        width="355"
+        height="357"
+        alt="Bombillo encendido con un corazón rojo adentro, símbolo de AndresOrtega.co"
+        fetchpriority="high"
+      />
+    </div>
+    <div>
+      <h1 class="marca">
+        {SITE.brandName} <span>{SITE.tagline}</span>
+      </h1>
+      <p class="portada-tesis">
+        Soy <strong>{SITE.founderName}</strong>. Desde {SITE.sinceYear} diseño y construyo
+        plataformas tecnológicas en {SITE.country} que resuelven problemas cotidianos de movilidad,
+        comercio directo y economía circular — ideas con corazón y ejecución real.
+      </p>
+      <div class="acciones">
+        <a class="boton" href="#emprendimientos" data-track="hero_cta_emprendimientos">
+          Explorar emprendimientos
+        </a>
+        <a
+          class="boton boton-secundario"
+          href="#contacto"
+          data-track="hero_cta_contacto"
+        >
+          Hablar con Andrés
+        </a>
+      </div>
+      <ul class="credenciales" aria-label="Resumen de trayectoria">
+        {CREDENTIALS.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <VentureList />
+  <IdeasSection />
+
+  <section class="band" aria-label="Quién soy y contacto">
+    <div class="dos">
+      <BioSection />
+      <ContactTriage />
+    </div>
+  </section>
+</BaseLayout>

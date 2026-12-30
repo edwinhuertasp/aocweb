@@ -1,0 +1,61 @@
+---
+import { SITE, NAV_LINKS } from '../config/site';
+
+export interface Props {
+  isHome?: boolean;
+  currentPath?: string;
+}
+
+const { isHome = false, currentPath = '/' } = Astro.props;
+---
+
+{
+  isHome ? (
+    <header class="band">
+      <div class="barra-nav">
+        <a class="nav-propuesta" href="/propuesta/" data-track="nav_propuesta">
+          Vista ejecutiva: Antes vs. Después
+        </a>
+        <nav aria-label="Principal">
+          {NAV_LINKS.map((link) => (
+            <a href={link.href} data-track="nav_principal">
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <slot />
+    </header>
+  ) : (
+    <header class="band interna">
+      <a class="inicio" href="/" data-track="nav_home">
+        <img
+          src="/assets/logosimbolo.svg"
+          width="58"
+          height="58"
+          alt=""
+          class="sin-logo"
+        />
+        <span class="marca">
+          {SITE.brandName} <span>{SITE.tagline}</span>
+        </span>
+      </a>
+      <nav aria-label="Principal">
+        {NAV_LINKS.map((link) => {
+          const isActive =
+            (link.href === '/#emprendimientos' && currentPath.startsWith('/emprendimientos')) ||
+            (link.href === '/#ideas' && currentPath.startsWith('/ideas'));
+          return (
+            <a
+              href={link.href}
+              aria-current={isActive ? 'page' : undefined}
+              data-track="nav_principal"
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+    </header>
+  )
+}

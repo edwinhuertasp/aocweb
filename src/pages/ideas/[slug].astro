@@ -1,0 +1,145 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVentureBySlug } from '../../data/emprendimientos';
+import { SITE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const ideas = await getCollection('ideas');
+  return ideas.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const canonicalPath = `/ideas/${post.id}/`;
+const relatedVenture = getVentureBySlug(post.data.relatedVentureSlug);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('es-CO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+---
+
+<BaseLayout
+  title={`${post.data.title} — ${SITE.founderName} | ${SITE.brandName}`}
+  description={post.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  pageType="idea"
+  article={{
+    headline: post.data.title,
+    datePublished: post.data.pubDate.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+    aboutVentureSlug: post.data.relatedVentureSlug,
+  }}
+  breadcrumbs={[
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Ideas', url: `${SITE.url}/ideas/` },
+    { name: post.data.title, url: `${SITE.url}${canonicalPath}` },
+  ]}
+>
+  <article class="band">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/ideas/">Ideas</a></li>
+        <li aria-current="page">{post.data.title}</li>
+      </ol>
+    </nav>
+
+    <div class="texto">
+      <h1>{post.data.title}</h1>
+      <div class="fecha">
+        <span class="pill-estado" style="padding: 1px 12px; font-size: 12px;">
+          {post.data.clusterLabel}
+        </span>
+        <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        <span>· {post.data.readingMinutes} min de lectura</span>
+      </div>
+
+      <aside class="tldr-box" aria-label="Resumen rápido">
+        <strong>En resumen</strong>
+        <p>{post.data.tldr}</p>
+      </aside>
+
+      <div class="contenido">
+        <Content />
+      </div>
+
+      {
+        relatedVenture && (
+          <section class="relacionado-card" aria-label="Emprendimiento relacionado">
+            <a
+              class={`placa ${relatedVenture.placaLight ? 'placa-clara' : ''}`}
+              href={`/emprendimientos/${relatedVenture.slug}/`}
+              style={`background-color:${relatedVenture.placaBg};`}
+            >
+              <img
+                src={relatedVenture.logoPath}
+                alt={relatedVenture.logoAlt}
+                width={relatedVenture.logoWidth}
+                height={relatedVenture.logoHeight}
+              />
+            </a>
+            <div>
+              <span class="relacionado-kicker">Emprendimiento relacionado</span>
+              <h3>{relatedVenture.name}</h3>
+              <p>{relatedVenture.description}</p>
+              <div class="enlaces" style="margin-top: 8px;">
+                <a class="enlace-principal" href={`/emprendimientos/${relatedVenture.slug}/`}>
+                  Ver ficha completa →
+                </a>
+                {relatedVenture.externalUrl && (
+                  <a
+                    class="enlace-externo"
+                    href={`${relatedVenture.externalUrl}?utm_source=andresortega.co&utm_medium=editorial&utm_campaign=${post.id}`}
+                    target="_blank"
+                    rel="noopener"
+                    data-track="click_idea_emprendimiento"
+                    data-label={relatedVenture.slug}
+                  >
+                    {relatedVenture.externalDomainLabel} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <aside class="autor-box" aria-label="Sobre el autor">
+        <div class="bio-monograma" style="width: 56px; height: 56px; font-size: 19px;" aria-hidden="true">
+          AO
+        </div>
+        <div>
+          <strong>Escrito por {SITE.founderName}</strong>
+          <p>
+            {SITE.founderRole} en {SITE.country}. Construye plataformas de movilidad, comercio
+            directo y economía circular desde {SITE.sinceYear}.{' '}
+            <a href={`/?proyecto=${post.data.relatedVentureSlug}#contacto`}>
+              ¿Qué opinas de esta idea? Conversemos →
+            </a>
+          </p>
+        </div>
+      </aside>
+
+      <div class="nav-links">
+        <a class="boton boton-secundario boton-pequeno" href="/ideas/">
+          ← Ver todas las ideas
+        </a>
+        <a class="boton boton-secundario boton-pequeno" href="/">
+          Ir al inicio
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CONTACT } from '../config/site';
+
+const canonicalPath = '/politica-de-datos/';
+---
+
+<BaseLayout
+  title={`Política de Tratamiento de Datos Personales — ${SITE.brandName}`}
+  description="Política de Privacidad y Tratamiento de Datos Personales de AndresOrtega.co conforme a la Ley Estatutaria 1581 de 2012 y el Decreto 1377 de 2013 en Colombia."
+  canonicalPath={canonicalPath}
+  pageType="legal"
+  breadcrumbs={[
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Política de Tratamiento de Datos', url: `${SITE.url}${canonicalPath}` },
+  ]}
+>
+  <article class="band">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Política de datos</li>
+      </ol>
+    </nav>
+
+    <div class="texto">
+      <h1>Política de Tratamiento de Datos Personales</h1>
+      <p class="fecha">
+        Vigente desde el 30 de diciembre de 2026 · Marco legal: Ley Estatutaria 1581 de 2012 y
+        Decreto 1377 de 2013 (Colombia)
+      </p>
+
+      <aside class="tldr-box">
+        <strong>Compromiso claro y sin letra pequeña</strong>
+        <p>
+          <strong>{SITE.brandName}</strong> no vende bases de datos ni utiliza cookies de rastreo
+          publicitario invasivo. Los datos que compartas voluntariamente por correo, WhatsApp o
+          LinkedIn solo se usan para responder tu conversación.
+        </p>
+      </aside>
+
+      <div class="contenido">
+        <h2>1. Responsable del Tratamiento</h2>
+        <ul>
+          <li><strong>Nombre:</strong> {SITE.founderName}</li>
+          <li><strong>Sitio web:</strong> {SITE.url}</li>
+          <li><strong>País:</strong> {SITE.country}</li>
+          <li>
+            <strong>Canal de consultas y reclamos (Habeas Data):</strong>{' '}
+            <a href={`mailto:${CONTACT.email}?subject=Habeas%20Data%20-%20andresortega.co`}>
+              {CONTACT.email}
+            </a>
+          </li>
+        </ul>
+
+        <h2>2. Qué datos se recolectan y con qué finalidad</h2>
+        <p>
+          Este sitio es un portal informativo y estático. No instala cookies de seguimiento
+          trans-sitio ni píxeles de terceros. Únicamente habrá tratamiento de datos personales cuando
+          tú decidas iniciar una comunicación voluntaria (por ejemplo, escribiendo al correo o
+          WhatsApp indicado en la sección Contacto), con estas finalidades:
+        </p>
+        <ul>
+          <li>Responder consultas sobre proyectos, alianzas comerciales, prensa o inversión.</li>
+          <li>
+            Notificar avances o lanzamientos de iniciativas en incubación (como <em>La Red Vecina</em>)
+            solo si así lo solicitaste expresamente.
+          </li>
+          <li>
+            Redirigir oportunamente solicitudes de soporte hacia el canal oficial del emprendimiento
+            correspondiente.
+          </li>
+        </ul>
+
+        <h2>3. Derechos de los titulares (Ley 1581 de 2012)</h2>
+        <p>Como titular de tus datos personales en {SITE.country}, tienes derecho a:</p>
+        <ul>
+          <li>Conocer, actualizar y rectificar tus datos personales frente al Responsable.</li>
+          <li>Solicitar prueba de la autorización otorgada para su tratamiento.</li>
+          <li>Ser informado sobre el uso que se ha dado a tus datos personales.</li>
+          <li>
+            Revocar la autorización y solicitar la supresión de tus datos cuando no exista un deber
+            legal o contractual que obligue a conservarlos.
+          </li>
+          <li>
+            Acceder de forma gratuita a tus datos personales y presentar quejas ante la{' '}
+            <strong>Superintendencia de Industria y Comercio (SIC)</strong>, una vez agotado el
+            trámite de consulta o reclamo directo.
+          </li>
+        </ul>
+
+        <h2>4. Procedimiento y tiempos de respuesta</h2>
+        <p>
+          Para ejercer cualquiera de estos derechos envía un correo a{' '}
+          <a href={`mailto:${CONTACT.email}?subject=Solicitud%20datos%20personales`}>
+            {CONTACT.email}
+          </a>{' '}
+          indicando tu nombre completo, medio de respuesta y la descripción clara de la consulta o
+          reclamo.
+        </p>
+        <ul>
+          <li><strong>Consultas:</strong> máximo 10 días hábiles desde la recepción.</li>
+          <li><strong>Reclamos:</strong> máximo 15 días hábiles desde la recepción.</li>
+        </ul>
+
+        <h2>5. Plataformas independientes del ecosistema</h2>
+        <p>
+          Cada emprendimiento vinculado desde este portal (Chao Multas, Truequis, Badena, Ovni
+          Tiendas y OvniApp) cuenta con su propio dominio, términos de uso y política de privacidad
+          adaptada a las funcionalidades de cada aplicación.
+        </p>
+
+        <h2>6. Vigencia</h2>
+        <p>
+          Esta política rige a partir de su publicación y los datos conservados para dar seguimiento
+          a conversaciones comerciales permanecerán activos únicamente mientras exista relación o
+          interés legítimo, o hasta que solicites su supresión.
+        </p>
+      </div>
+
+      <div class="nav-links">
+        <a class="boton boton-secundario boton-pequeno" href="/">
+          ← Volver al inicio
+        </a>
+        <a class="boton boton-pequeno" href="/#contacto">
+          Ir a Contacto
+        </a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VentureList from '../../components/VentureList.astro';
+import { SITE } from '../../config/site';
+
+const canonicalPath = '/emprendimientos/';
+---
+
+<BaseLayout
+  title={`Emprendimientos — ${SITE.founderName} | ${SITE.brandName}`}
+  description="Conoce las 7 plataformas e iniciativas tecnológicas construidas por Andrés Ortega Coello en Colombia desde 2014: Chao Multas, Truequis, Badena, Ovni Tiendas, OvniApp, La Red Vecina y Quiera."
+  canonicalPath={canonicalPath}
+  pageType="ventures-index"
+  breadcrumbs={[
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Emprendimientos', url: `${SITE.url}${canonicalPath}` },
+  ]}
+>
+  <section class="band" style="padding-bottom: 12px;">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Emprendimientos</li>
+      </ol>
+    </nav>
+    <div class="texto">
+      <h1>Ecosistema de emprendimientos</h1>
+      <p class="grande">
+        Un portafolio construido paso a paso en {SITE.country} con una tesis común:
+        <strong>menos intermediarios, más transparencia y tecnología útil en la vida diaria</strong>.
+      </p>
+    </div>
+  </section>
+
+  <VentureList showHeading={false} showFilters={true} />
+</BaseLayout>

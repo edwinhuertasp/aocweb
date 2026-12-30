@@ -1,0 +1,184 @@
+---
+import { SITE, CONTACT } from '../config/site';
+import { EMPRENDIMIENTOS, type Emprendimiento } from '../data/emprendimientos';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  pageType: 'home' | 'ventures-index' | 'venture' | 'ideas-index' | 'idea' | 'legal' | 'propuesta';
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  venture?: Emprendimiento;
+  article?: {
+    headline: string;
+    datePublished: string;
+    dateModified: string;
+    keywords?: string;
+    aboutVentureSlug?: string;
+  };
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { pageType, title, description, canonicalUrl, venture, article, breadcrumbs } = Astro.props;
+
+const personId = `${SITE.url}/#andres`;
+const websiteId = `${SITE.url}/#website`;
+
+const activeVentureRefs = EMPRENDIMIENTOS.filter((v) => v.status !== 'historico').map((v) => ({
+  '@id': `${SITE.url}/emprendimientos/${v.slug}/#app`,
+}));
+
+const personNode = {
+  '@type': 'Person',
+  '@id': personId,
+  name: SITE.founderName,
+  alternateName: SITE.founderAltName,
+  jobTitle: SITE.founderRole,
+  url: `${SITE.url}/`,
+  image: `${SITE.url}/assets/compartir.png`,
+  nationality: {
+    '@type': 'Country',
+    name: SITE.country,
+  },
+  sameAs: [CONTACT.linkedinUrl, CONTACT.googlePlayAppUrl],
+  knowsAbout: [
+    'Emprendimiento tecnológico en Colombia',
+    'Movilidad inteligente y prevención de fotomultas',
+    'Comercio electrónico directo',
+    'Estandarización de catálogos B2B',
+    'Economía circular y trueque digital',
+  ],
+  founder: activeVentureRefs,
+};
+
+const websiteNode = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  url: `${SITE.url}/`,
+  name: `${SITE.brandName} — ${SITE.tagline}`,
+  description: SITE.defaultDescription,
+  inLanguage: SITE.locale,
+  publisher: { '@id': personId },
+};
+
+const graph: Record<string, unknown>[] = [personNode, websiteNode];
+
+if (pageType === 'home' || pageType === 'ventures-index') {
+  graph.push({
+    '@type': 'ItemList',
+    '@id': `${canonicalUrl}#emprendimientos`,
+    name: 'Emprendimientos de Andrés Ortega Coello',
+    numberOfItems: EMPRENDIMIENTOS.length,
+    itemListElement: EMPRENDIMIENTOS.map((v, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE.url}/emprendimientos/${v.slug}/#app`,
+        name: v.name,
+        description: v.description,
+        applicationCategory: v.categorySchema,
+        operatingSystem: v.operatingSystem,
+        url: v.externalUrl ?? `${SITE.url}/emprendimientos/${v.slug}/`,
+        author: { '@id': personId },
+      },
+    })),
+  });
+}
+
+if (pageType === 'venture' && venture) {
+  graph.push({
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE.url}/emprendimientos/${venture.slug}/#app`,
+    name: venture.name,
+    headline: venture.tagline,
+    description: venture.description,
+    applicationCategory: venture.categorySchema,
+    operatingSystem: venture.operatingSystem,
+    url: venture.externalUrl ?? `${SITE.url}/emprendimientos/${venture.slug}/`,
+    areaServed: {
+      '@type': 'Country',
+      name: SITE.country,
+    },
+    author: { '@id': personId },
+    creator: { '@id': personId },
+    dateCreated: String(venture.sinceYear),
+    inLanguage: SITE.locale,
+  });
+
+  if (venture.faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonicalUrl}#faq`,
+      mainEntity: venture.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: f.answer,
+        },
+      })),
+    });
+  }
+}
+
+if (pageType === 'idea' && article) {
+  graph.push({
+    '@type': 'BlogPosting',
+    '@id': `${canonicalUrl}#article`,
+    headline: article.headline,
+    description,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    inLanguage: SITE.locale,
+    mainEntityOfPage: canonicalUrl,
+    image: `${SITE.url}/assets/compartir.png`,
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    isPartOf: { '@id': websiteId },
+    ...(article.aboutVentureSlug
+      ? {
+          about: {
+            '@id': `${SITE.url}/emprendimientos/${article.aboutVentureSlug}/#app`,
+          },
+        }
+      : {}),
+  });
+}
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.url,
+    })),
+  });
+}
+
+if (pageType === 'legal') {
+  graph.push({
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: SITE.locale,
+    isPartOf: { '@id': websiteId },
+  });
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<script type="application/ld+json" set:html={jsonLd} />

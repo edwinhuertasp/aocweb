@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import { TOPIC_CLUSTERS } from '../config/site';
+
+const posts = (await getCollection('ideas')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const upcomingClusters = TOPIC_CLUSTERS.filter(
+  (c) => !posts.some((p) => p.data.cluster === c.id)
+).slice(0, 2);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('es-CO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+---
+
+<section id="ideas" class="band noche" aria-labelledby="titulo-ideas">
+  <h2 id="titulo-ideas">Mis ideas</h2>
+  <p class="seccion-intro">
+    Ensayos breves y bitácoras de construcción sobre movilidad consciente, comercio directo y
+    economía circular en Colombia.
+  </p>
+
+  <ul class="ideas-grid">
+    {
+      posts.map((post) => (
+        <li class="idea">
+          <div class="idea-meta">
+            <span class="idea-tag">{post.data.clusterLabel}</span>
+            <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+              {formatDate(post.data.pubDate)}
+            </time>
+            <span>{post.data.readingMinutes} min lectura</span>
+          </div>
+          <h3>
+            <a href={`/ideas/${post.id}/`} data-track="click_idea" data-label={post.id}>
+              {post.data.title}
+            </a>
+          </h3>
+          <p>{post.data.description}</p>
+          <span class="idea-leer" aria-hidden="true">
+            Leer idea completa →
+          </span>
+        </li>
+      ))
+    }
+
+    {
+      upcomingClusters.map((cluster) => (
+        <li class="idea idea-proxima">
+          <div class="idea-meta">
+            <span class="idea-tag">Próximamente · {cluster.kicker}</span>
+          </div>
+          <h3>{cluster.upcomingTitle}</h3>
+          <p>{cluster.upcomingExcerpt}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="todas">
+    <a class="enlace-noche" href="/ideas/" data-track="click_todas_ideas">
+      Ver archivo editorial y ejes temáticos →
+    </a>
+  </div>
+</section>

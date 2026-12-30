@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SchemaGraph, { type BreadcrumbItem } from '../components/SchemaGraph.astro';
+import type { Emprendimiento } from '../data/emprendimientos';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  isHome?: boolean;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  pageType?: 'home' | 'ventures-index' | 'venture' | 'ideas-index' | 'idea' | 'legal' | 'propuesta';
+  venture?: Emprendimiento;
+  article?: {
+    headline: string;
+    datePublished: string;
+    dateModified: string;
+    keywords?: string;
+    aboutVentureSlug?: string;
+  };
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const {
+  title,
+  description = SITE.defaultDescription,
+  canonicalPath = Astro.url.pathname,
+  isHome = false,
+  noindex = false,
+  ogType = 'website',
+  pageType = isHome ? 'home' : 'legal',
+  venture,
+  article,
+  breadcrumbs,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const ogImageUrl = `${SITE.url}/assets/compartir.png`;
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffe100" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="max-image-preview:large" />
+    )}
+
+    <link rel="icon" type="image/svg+xml" href="/assets/logosimbolo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/gothic-libro.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/gothic-negrita.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:locale" content={SITE.ogLocale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <SchemaGraph
+      pageType={pageType}
+      title={title}
+      description={description}
+      canonicalUrl={canonicalUrl}
+      venture={venture}
+      article={article}
+      breadcrumbs={breadcrumbs}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <Header isHome={isHome} currentPath={canonicalPath}>
+      <slot name="hero" />
+    </Header>
+    <main id="contenido-principal">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      // Instrumentación ligera sin cookies: despacha eventos declarativos `data-track`
+      // listos para conectar con Plausible o Umami sin banners invasivos.
+      document.addEventListener('click', (ev) => {
+        const el = ev.target instanceof Element ? ev.target.closest('[data-track]') : null;
+        if (!el) return;
+        const detail = {
+          event: el.getAttribute('data-track'),
+          label: el.getAttribute('data-label') || el.textContent?.trim().slice(0, 60) || '',
+        };
+        window.dispatchEvent(new CustomEvent('aoc:track', { detail }));
+        if (typeof window.plausible === 'function') {
+          window.plausible(detail.event, { props: { label: detail.label } });
+        }
+      });
+    </script>
+  </body>
+</html>

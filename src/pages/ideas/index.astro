@@ -1,0 +1,93 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, TOPIC_CLUSTERS } from '../../config/site';
+import { getVentureBySlug } from '../../data/emprendimientos';
+
+const canonicalPath = '/ideas/';
+const posts = (await getCollection('ideas')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('es-CO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+---
+
+<BaseLayout
+  title={`Mis ideas — ${SITE.founderName} | ${SITE.brandName}`}
+  description="Ensayos breves y bitácoras de Andrés Ortega Coello sobre movilidad consciente, comercio directo sin intermediarios y economía circular en Colombia."
+  canonicalPath={canonicalPath}
+  pageType="ideas-index"
+  breadcrumbs={[
+    { name: 'Inicio', url: `${SITE.url}/` },
+    { name: 'Mis ideas', url: `${SITE.url}${canonicalPath}` },
+  ]}
+>
+  <section class="band">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio</a></li>
+        <li aria-current="page">Ideas</li>
+      </ol>
+    </nav>
+
+    <div class="texto">
+      <h1>Mis ideas</h1>
+      <p class="grande">
+        Un espacio editorial enfocado en <strong>3 ejes temáticos</strong> directamente conectados
+        con los productos que construyo en {SITE.country}.
+      </p>
+    </div>
+
+    <div class="clusters-grid" aria-label="Ejes temáticos">
+      {
+        TOPIC_CLUSTERS.map((cluster) => (
+          <div class="cluster-card">
+            <small>{cluster.kicker}</small>
+            <h3>{cluster.title}</h3>
+            <p>{cluster.description}</p>
+            <p style="margin-top: 10px; font-size: 13px; font-weight: 700;">
+              Emprendimientos vinculados:{' '}
+              {cluster.ventures
+                .map((slug) => getVentureBySlug(slug)?.name)
+                .filter(Boolean)
+                .join(', ')}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="lista-ideas" style="margin-top: 48px;">
+      {
+        posts.map((post) => (
+          <article class="idea-archivo">
+            <div class="fecha">
+              <span class="pill-estado" style="padding: 1px 10px; font-size: 12px;">
+                {post.data.clusterLabel}
+              </span>
+              <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <span>· {post.data.readingMinutes} min lectura</span>
+            </div>
+            <h2>
+              <a href={`/ideas/${post.id}/`}>{post.data.title}</a>
+            </h2>
+            <p class="texto">{post.data.description}</p>
+            <div class="acciones" style="margin-top: 16px;">
+              <a class="boton boton-pequeno" href={`/ideas/${post.id}/`}>
+                Leer artículo →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

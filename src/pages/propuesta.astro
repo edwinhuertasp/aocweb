@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const canonicalPath = '/propuesta/';
+
+const comparativa = [
+  {
+    dimension: 'Contacto y conversión',
+    antes: 'Sección #contacto vacía: 0 correos, 0 WhatsApp, 0 enlaces sociales (pese a tener .canales en CSS).',
+    despues: 'Triage inteligente por intención (Alianza, Prensa/Inversión, Idea, Soporte de app), WhatsApp prellenado, botón Copiar correo y LinkedIn.',
+    enlace: '/#contacto',
+    enlaceLabel: 'Probar #contacto →',
+  },
+  {
+    dimension: 'Posicionamiento e identidad',
+    antes: 'Andres sin tilde, bio de 6 palabras (.historia sin renderizar) y homonimia total en Google.',
+    despues: 'Firma canónica «Andrés Ortega Coello», Hero con tesis + credenciales (+12 años, 5 activas) y bio narrativa.',
+    enlace: '/#quien-soy',
+    enlaceLabel: 'Ver Hero y bio →',
+  },
+  {
+    dimension: 'Portafolio de 7 proyectos',
+    antes: 'Solo enlaces externos planos. La Red Vecina mostraba «Inactivo · Desde En proceso» sin descripción.',
+    despues: 'Filtros por estado real (Activo, En incubación, Ciclo cerrado), tesis compartida y 7 micro-fichas internas con FAQs.',
+    enlace: '/emprendimientos/chao-multas/',
+    enlaceLabel: 'Ver ficha Chao Multas →',
+  },
+  {
+    dimension: 'SEO técnico y GEO / IA',
+    antes: '0 páginas indexadas, sin canonical en portada, 0 JSON-LD, /hello-world/, /sample-page/ en inglés y HTTP 429 en sitemaps.',
+    despues: 'Canonical en todas las páginas, grafo @graph Schema.org, /sitemap.xml limpio, /llms.txt, redirección 301 y 0 PHP/429.',
+    enlace: '/llms.txt',
+    enlaceLabel: 'Abrir /llms.txt →',
+  },
+  {
+    dimension: 'Editorial («Mis ideas»)',
+    antes: 'Post en /2026/12/28/hello-world/, enlace a Chao Multas en texto plano no clicable, sin H2 ni espacio en «Sobre la idea:».',
+    despues: 'Slug limpio /ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/, enlace clicable con UTM, TL;DR, H2 y caja de autor E-E-A-T.',
+    enlace: '/ideas/no-pases-por-fotomultas-cuida-tu-tranquilidad/',
+    enlaceLabel: 'Leer post optimizado →',
+  },
+  {
+    dimension: 'Confianza legal y accesibilidad',
+    antes: 'Sin Política Ley 1581, sin apple-touch-icon, hover rojo puro #f00/negro y logos inactivos muy lavados.',
+    despues: 'Página /politica-de-datos/, casilla informada Ley 1581, contraste hover 6.7:1 (#b80000/#fff), skip-link y focus WCAG 2.2.',
+    enlace: '/politica-de-datos/',
+    enlaceLabel: 'Ver Política de datos →',
+  },
+];
+
+const roadmap = [
+  { ola: 'Ola 1 · 72 h', rice: '60.0', accion: 'Activar #contacto, #quien-soy, eliminar /sample-page/, redirección 301 de /hello-world/ y verificación en Google Search Console.' },
+  { ola: 'Ola 2 · Días 4–15', rice: '51.3', accion: 'Eliminar errores HTTP 429 (sitio estático en CDN o caché + lista blanca Imunify360), publicar JSON-LD y /llms.txt.' },
+  { ola: 'Ola 3 · Días 16–30', rice: '20.3', accion: 'Enlazar recíprocamente desde ovni.app, ovnitiendas.com, badena.com.co y truequis.com hacia Andrés Ortega Coello.' },
+  { ola: 'Ola 4 · Días 31–90', rice: '6.0', accion: 'Publicar las 2 bitácoras siguientes (Comercio Directo y Economía Circular) y medir atribución UTM sin cookies.' },
+];
+---
+
+<BaseLayout
+  title={`Vista Ejecutiva: Antes vs. Después — ${SITE.brandName}`}
+  description="Comparativa interna no indexada para evaluar la mejora integral de andresortega.co en Astro 7 y su portabilidad directa a WordPress."
+  canonicalPath={canonicalPath}
+  pageType="propuesta"
+  noindex={true}
+>
+  <section class="band propuesta-banner">
+    <nav aria-label="Ruta de navegación">
+      <ol class="migas">
+        <li><a href="/">Inicio del prototipo</a></li>
+        <li aria-current="page">Vista ejecutiva (noindex)</li>
+      </ol>
+    </nav>
+    <div class="texto">
+      <span class="pill-estado" style="background: var(--tinta); color: var(--sol); margin-bottom: 14px;">
+        Modo presentación · No indexado en Google
+      </span>
+      <h1>Antes vs. Después: {SITE.brandName}</h1>
+      <p class="grande">
+        Este prototipo funcional en <strong>Astro 7 (Camino B)</strong> conserva el ADN visual de
+        Andrés (<code>#ffe100</code>, <code>#0b0b0b</code>, bombillo-corazón y tipografía Gothic),
+        mientras corrige los cuellos de botella de conversión, SEO, accesibilidad y seguridad.
+      </p>
+    </div>
+
+    <div class="propuesta-kpis" role="region" aria-label="Métricas clave">
+      <div class="kpi-box">
+        <strong>0 → 100 %</strong>
+        <span>Rutas de contacto y triage activas</span>
+      </div>
+      <div class="kpi-box">
+        <strong>7 fichas</strong>
+        <span>Micro-páginas con Schema.org y FAQs</span>
+      </div>
+      <div class="kpi-box">
+        <strong>0 errores 429</strong>
+        <span>Arquitectura estática sin PHP ni Imunify360</span>
+      </div>
+      <div class="kpi-box">
+        <strong>1:1 WP</strong>
+        <span>Mismas clases CSS por si se porta a WordPress</span>
+      </div>
+    </div>
+
+    <div class="acciones">
+      <a class="boton" href="/">Explorar portada renovada →</a>
+      <a class="boton boton-secundario" href="/sitemap.xml">Ver sitemap.xml</a>
+      <a class="boton boton-secundario" href="/llms.txt">Ver llms.txt</a>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Comparativa verificada contra el sitio en vivo</h2>
+    <p class="seccion-intro">
+      Cada mejora responde a un hallazgo real auditado sobre https://www.andresortega.co.
+    </p>
+    <div class="tabla-wrap">
+      <table class="tabla-editorial">
+        <thead>
+          <tr>
+            <th>Dimensión</th>
+            <th>Antes (WordPress en vivo)</th>
+            <th>Después (Este prototipo Astro)</th>
+            <th>Probar</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparativa.map((row) => (
+              <tr>
+                <td><strong>{row.dimension}</strong></td>
+                <td>{row.antes}</td>
+                <td>{row.despues}</td>
+                <td>
+                  <a href={row.enlace} style="font-weight: 700; white-space: nowrap;">
+                    {row.enlaceLabel}
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band band-suave">
+    <div class="dos">
+      <div>
+        <h2>¿Astro definitivo o volver a WordPress?</h2>
+        <div class="historia">
+          <p>
+            <strong>Opción Astro (este repositorio):</strong> ideal si Andrés prefiere máxima
+            velocidad, costo de hosting cercano a $0 (Cloudflare Pages / Netlify / Firebase
+            Hosting), cero mantenimiento de plugins PHP, cero bloqueos <code>HTTP 429</code> y
+            edición de ideas mediante archivos Markdown versionados en Git.
+          </p>
+          <p>
+            <strong>Opción WordPress 7.2 (portabilidad 1:1):</strong> si Andrés prefiere redactar
+            exclusivamente desde <code>/wp-admin</code> en el celular, este prototipo reutiliza las
+            mismas variables y clases CSS (<code>--sol</code>, <code>--tinta</code>,
+            <code>.band</code>, <code>.lista</code>, <code>.placa</code>, <code>.noche</code>,
+            <code>.historia</code>, <code>.canales</code>) para portarlo directo al tema
+            <code>wp-theme-andresortega</code> + un <code>mu-plugin</code> ligero.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h2>Hoja de ruta priorizada (RICE)</h2>
+        <div class="tabla-wrap" style="margin-top: 8px;">
+          <table class="tabla-editorial" style="min-width: 440px;">
+            <thead>
+              <tr>
+                <th>Ola</th>
+                <th>RICE</th>
+                <th>Acción principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                roadmap.map((r) => (
+                  <tr>
+                    <td style="white-space: nowrap;"><strong>{r.ola}</strong></td>
+                    <td>{r.rice}</td>
+                    <td>{r.accion}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
